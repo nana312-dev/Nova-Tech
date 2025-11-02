@@ -1,0 +1,111 @@
+/*-------------------------------------------
+共通クラス
+-------------------------------------------*/
+@use 'setting' as s;
+@use 'sass:math';
+
+body {
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    color: s.$colorBlack;
+    overflow-x: hidden;
+}
+
+img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/*-------------------------------------------
+共通のパーツ
+-------------------------------------------*/
+/* ここから記述します。 */
+.u-sectionTitle {
+    font-size: 36px;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    position: relative;
+    color: s.$colorBlue;
+
+    @include s.mq('sp') {
+        font-size: 32px;
+    }
+}
+
+.u-sectionTitle::before {
+    content: "";
+    position: absolute;
+    width: 26px;
+    height: 27px;
+    background: url(../image/title-image.png) no-repeat center / cover;
+    left: -36px;
+    top: 8px;
+
+    @include s.mq('sp') {
+        width: 19px;
+        height: 19px;
+        left: 0;
+        top: -21px;
+    }
+}
+
+.u-sectionTitle--sub {
+    letter-spacing: 0.1em;
+    color: s.$colorYellow;
+    margin-top: 6px;
+
+    @include s.mq('sp') {
+        font-size: 13px;
+        margin-top: 0;
+        letter-spacing: 0.067em;
+    }
+}
+
+//ボタン
+.u-btn {
+    padding: 18px 62px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 36px;
+    background-color: s.$colorBtn;
+    color: s.$colorWhite;
+
+    @include s.mq('sp') {
+        padding: 20px 60px;
+    }
+}
+
+.u-btn img {
+    width: 38px;
+    height: 4px;
+    transition: all .3s;
+
+    @include s.mq('sp') {
+        width: 43px;
+        height: 5px;
+    }
+}
+
+.u-btn:hover img {
+    transform: translateX(20px);
+}
+
+.u-btn p {
+    font-size: 14px;
+    line-height: math.div(18, 14);
+    letter-spacing: 0.03em;
+
+    @include s.mq('sp') {
+        font-size: 16px;
+        line-height: math.div(23, 16);
+    }
+}
+
+
+
